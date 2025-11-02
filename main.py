@@ -10,7 +10,9 @@ comand that activates pyinstaller (with pillow installed,(and pillow doesnt need
 pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wav;." --icon=ChatGPTPomodoro.ico --name "PomodoroTimer_v3" main.py
 
 pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wav;." --icon=tomato.ico --name "PomodoroTimer_v3" main.py
-pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wav;." --add-data "Alarm07.wav" --add-data "Alarm02.wav" --icon=tomato.ico --name "PomodoroTimer_v4" main.py
+pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wav;." --icon=tomato.ico --name "PomodoroTimer_v4" main.py
+
+pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data="Ring02.wav;." --add-data="Alarm07.wav" --add-data="Alarm02.wav" --icon=tomato.ico --name "PomodoroTimer_v5_pause_button" main.py
 
 '''
 
@@ -203,7 +205,7 @@ reset_button = Button(text="Reset", font=BUTTON_FONT, foreground=YELLOW, bg=RED,
 reset_button.grid(column=2, row=4)
 
 # stop button
-stop_button = Button(text="Stop", font=FONT_NAME,foreground=YELLOW,bg=DARK_RED,border=0)
+stop_button = Button(text="Stop", font=BUTTON_FONT,foreground=YELLOW,bg=DARK_RED,border=0)
 stop_button.grid(column=2,row=3)
 
 # label
