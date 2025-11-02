@@ -33,7 +33,7 @@ SHORT_BREAK_MIN = 5
 LONG_BREAK_MIN = 20
 CHECK_MARK ="✔"
 CHECK_MARK_FONT = (FONT_NAME,10)
-tomato_path = r'tomato.png'
+tomato_path = r'realistic_tomato_slice.png'  #r'tomato.png' changed 11-1-25
 
 # flags
 reps = 0
@@ -205,7 +205,7 @@ reset_button = Button(text="Reset", font=BUTTON_FONT, foreground=YELLOW, bg=RED,
 reset_button.grid(column=2, row=4)
 
 # stop button
-stop_button = Button(text="Stop", font=BUTTON_FONT,foreground=YELLOW,bg=DARK_RED,border=0)
+stop_button = Button(text="Stop", font=FONT_NAME,foreground=YELLOW,bg=DARK_RED,border=0)
 stop_button.grid(column=2,row=3)
 
 # label
