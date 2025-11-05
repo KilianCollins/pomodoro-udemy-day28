@@ -48,14 +48,15 @@ work_count =0
 notif_flag = 0
 
 # timer states
+mini_timer = None
 timer = None
 button_pressed = True
 button = None
 paused= False
 
 # ---------------------------- POP UP FUNCITONALITY ------------------------------- #
-def window_on_top():
-    pass
+# def window_on_top():
+#     pass
     # window.lift()
     # window.attributes('-topmost', True)
     # window.after(500, window_on_top)
@@ -63,6 +64,17 @@ def window_on_top():
 
 def window_on_bottom():
     window.lower()
+
+# from PIL import Image, ImageDraw, ImageFont
+#
+# def create_timer_icon(time_str):
+#     img = Image.open(resource_path("tomato.png")).convert("RGBA")
+#     draw = ImageDraw.Draw(img)
+#     font = ImageFont.truetype("arial.ttf", 24)
+#     w, h = draw.textsize(time_str, font=font)
+#     draw.text(((img.width-w)/2, (img.height-h)/2), time_str, fill="white", font=font)
+#     return img
+
 
 # ---------------------------- PATH HELPER ------------------------------- #
 def resource_path(relative_path): #how and why does this work with pythoninstaller?? 10-22-25
@@ -143,6 +155,7 @@ def start_timer():
 # ---------------------------- COUNTDOWN MECHANISM ------------------------------- #
 def count_down(count):
     global timer
+    global mini_timer
     global notif_flag
     global paused
     s = count % (24 * 3600)
@@ -150,6 +163,7 @@ def count_down(count):
     s %= 60
     remaining_time = 0
     canvas.itemconfig(timer_text, text=f"{"%02d:%02d" % (m, s)}")
+    mini_canvas.itemconfig(mini_timer_text,text=f"{"%02d:%02d" % (m, s)}")
 
     if count >0:
         count_down.remaining_time = count
@@ -165,7 +179,8 @@ def count_down(count):
             start_timer()
         else:
             play_sound_WORK()
-            window_on_top()
+            raise_main_window(0) #the zero does nothing 11-5-25
+            # window_on_top()
             # time.sleep(2.5)
             start_timer()
             window_on_bottom()
@@ -231,6 +246,62 @@ checkmark_label = Label(foreground=GREEN,bg=YELLOW)
 checkmark_label.grid(column=1,row=5)
 
 
+# taskbar timer window
+################################################################################################################33
+################################################################################################################33
+################################################################################################################33
+################################################################################################################33
+################################################################################################################33
+window_on_top = False
+
+def raise_main_window(event):
+    global window_on_top
+    if window_on_top == False:
+        window_on_top = True
+        window.deiconify()  # ensures main window is visible
+        window.lift()       # bring to top
+        window.attributes("-topmost", True)
+    elif window_on_top == True:
+            window_on_top = False
+            window.lower()
+    # window.after(500, lambda: window.attributes("-topmost", False))  # optional reset
+
+
+
+mini_window = Toplevel(window)
+mini_window.config(background=YELLOW)
+mini_window.attributes('-topmost', True)
+mini_window.overrideredirect(True)
+mini_window.bind("<Button-1>",raise_main_window)
+# mini_window.bind("<Double-Button-1>",lower_main_window)
+# mini_window.bind("<Button-1>", lower_main_window)
+
+screen_width = mini_window.winfo_screenwidth()
+screen_height = mini_window.winfo_screenheight()
+
+window_width = 150
+window_height = 47
+
+x = 650  # left edge
+y = screen_height - window_height  # sit right above bottom of screen
+
+mini_window.geometry(f"{window_width}x{window_height}+{x}+{y}")
+
+mini_window.update_idletasks()
+mini_window.deiconify()
+# mini canvas
+# tomato_img = PhotoImage(file=resource_path(tomato_path))
+mini_canvas = Canvas(width=50,height=50,bg=YELLOW,highlightthickness=0)
+mini_timer_text = mini_canvas.create_text(50//2,50//2, text="00:00",font=(FONT_NAME,10, "bold"), fill=DARK_RED)
+mini_canvas.grid(column=0,row=0)
+
+
+# raise mw on little winow click
+
 
 # end
 window.mainloop()
+# mini_window.mainloop()
+
+
+
