@@ -14,8 +14,15 @@ pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wa
 
 pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data="Ring02.wav;." --add-data="Alarm07.wav" --add-data="Alarm02.wav" --icon=tomato.ico --name "PomodoroTimer_v5_pause_button" main.py
 
+pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wav;." --add-data "Alarm07.wav;." --add-data "Alarm02.wav;." --add-data "tomato_2_.ico;." --icon="tomato_2_.ico" --name "PomodoroTimer_v6_taskbar_icon_v1" main.py
+####note##### how i fixed the icon not found is that when adding other types of icons to the executable other than the baisic icon you must bundle the image icon with --add-data "[file-name].ico;." other wise pyinstaller will not bundle the .ico automatically and the executable will not be able to find the icon and crash. 11-5-24
+
+pyinstaller --onefile --windowed --add-data "tomato.png;." --add-data "Ring02.wav;." --add-data "Alarm07.wav;." --add-data "Alarm02.wav;." --add-data "tomato_2_.ico;." --icon="tomato_2_.ico" --name "PomodoroTimer_v7_removed_stop_button_taskbar_icon_v1" main.py
+
+'''
 '''
 
+'''
 
 # started 10-18-25 completed 10-22-25
 # ---------------------------- CONSTANTS ------------------------------- #
@@ -48,10 +55,11 @@ paused= False
 
 # ---------------------------- POP UP FUNCITONALITY ------------------------------- #
 def window_on_top():
-    window.lift()
-    window.attributes('-topmost', True)
-    window.after(500, window_on_top)
-    window.attributes('-topmost', False)
+    pass
+    # window.lift()
+    # window.attributes('-topmost', True)
+    # window.after(500, window_on_top)
+    # window.attributes('-topmost', False)
 
 def window_on_bottom():
     window.lower()
@@ -173,10 +181,14 @@ def play_sound_LONG_BREAK():
     winsound.PlaySound(resource_path(r"Alarm02.wav"),winsound.SND_FILENAME)
 # ---------------------------- UI SETUP ------------------------------- #
 window =Tk()
+window.iconbitmap(resource_path("tomato_2_.ico"))
+
 # window.minsize(600,600)
 window.config(bg=YELLOW)
 window.title("Pomodoro Study Timer")
 window.config(padx=80,pady=100)
+# window.iconbitmap("tomato.ico")
+
 # window.overrideredirect(True) # removes the default bar and border on the window, why? bc i dont like the way it looks so im changing it.
 
 
@@ -189,6 +201,8 @@ tomato_img = PhotoImage(file=resource_path(tomato_path))
 canvas = Canvas(width=210,height=224,bg=YELLOW,highlightthickness=0)
 canvas.create_image(103,112,image=tomato_img)
 canvas.grid(column=1,row=3)
+
+
 # timer
 timer_text = canvas.create_text(103,135, text="00:00",font=(FONT_NAME, 30, "bold"), fill=YELLOW)
 
@@ -204,9 +218,9 @@ pause_button.grid(column=0,row=3)
 reset_button = Button(text="Reset", font=BUTTON_FONT, foreground=YELLOW, bg=RED, border=0, command=reset_timer)
 reset_button.grid(column=2, row=4)
 
-# stop button
-stop_button = Button(text="Stop", font=BUTTON_FONT,foreground=YELLOW,bg=DARK_RED,border=0)
-stop_button.grid(column=2,row=3)
+# stop button # removed 11-5-25 why? it has no pourpse, all funcitonal
+# stop_button = Button(text="Stop", font=BUTTON_FONT,foreground=YELLOW,bg=DARK_RED,border=0)
+# stop_button.grid(column=2,row=3)
 
 # label
 timer_label = Label(text="Timer", font=(FONT_NAME, 30, "bold"), foreground=GREEN, bg=YELLOW)
